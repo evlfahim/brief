@@ -34,3 +34,18 @@ describe('db', () => {
     expect(listReviews(db)).toHaveLength(1);
   });
 });
+
+describe('openDb parent directory handling', () => {
+  it('creates missing parent directories', () => {
+    const nested = join(dir, 'a', 'b', 'c', 'nested.db');
+    const nestedDb = openDb(nested);
+    nestedDb.close();
+    expect(require('node:fs').existsSync(nested)).toBe(true);
+  });
+  it('throws a friendly error when the path is not a file', () => {
+    // a directory exists at the db path
+    const dirAsDb = join(dir, 'adir');
+    require('node:fs').mkdirSync(dirAsDb);
+    expect(() => openDb(dirAsDb)).toThrow(/Cannot open database at/);
+  });
+});

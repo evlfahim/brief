@@ -1,4 +1,6 @@
 // SQLite storage layer with versioned migrations.
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import Database from 'better-sqlite3';
 import type { Review, Commit, CalendarEvent, FocusLog } from './types';
 
@@ -61,8 +63,18 @@ export const migrations: Migration[] = [
   },
 ];
 
-export function openDb(path: string): Database.Database {
-  const db = new Database(path);
+export function openDb(dbPath: string): Database.Database {
+  try {
+    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+  } catch (err) {
+    throw new Error(`Cannot create database directory for "${dbPath}": ${(err as Error).message}`);
+  }
+  let db: Database.Database;
+  try {
+    db = new Database(dbPath);
+  } catch (err) {
+    throw new Error(`Cannot open database at "${dbPath}": ${(err as Error).message}`);
+  }
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
   migrate(db);
