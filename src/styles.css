@@ -73,3 +73,4 @@ h3 { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; text-transform
 .trend-deltas { display: flex; gap: 0.3rem; font-size: 0.65rem; font-weight: 600; }
 .delta.up { color: #2e7d32; }
 .delta.down { color: #c62828; }
+.banner.info { background: #14263a; border: 1px solid #2a4a6b; color: #b4d4ff; padding: 0.5rem 0.75rem; border-radius: 6px; margin-bottom: 0.75rem; }
