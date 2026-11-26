@@ -112,12 +112,13 @@ The core logic (ingestion, aggregation, review generation) lives in `src/core/` 
 
 1. **Publish the core as an npm library.** The `main` entry is `dist/core/index.js`; add a build step (e.g. `tsc` emitting to `dist/`) and an `exports` map in `package.json`. Export the public API from `src/core/index.ts` (types, adapters, `aggregateWeek`, `generateReview`, `computeTrend`, db helpers).
 2. **Expose the CLI.** The `bin` entry (`bin/weekly-review.js`) already wraps `src/cli.ts`; point it at the built output and ship it with the package.
-3. **VS Code extension.** `vscode-extension/` is a thin wrapper: it reads `weekly-review.config.json` from the workspace, calls the core package, and renders the draft in a webview. Build with `npm run build` there and package with `vsce package`. Commands: `Weekly Review: Generate` and `Weekly Review: Open`.
+3. **VS Code extension.** `vscode-extension/` is a thin wrapper: it reads `weekly-review.config.json` from the workspace, calls the core package, and renders the draft in a webview. Build with `npm run build` there and package with `vsce package`. Commands: `Weekly Review: Generate` and `Weekly Review: Open`. Verified in a real VS Code host via `npm run test:vscode` (launches VS Code under xvfb, activates the extension, executes both commands).
 
 ## Development
 
 ```sh
-npm test             # vitest
+npm test             # vitest (unit + HTTP endpoint tests)
+cd vscode-extension && npm run test:vscode   # launch real VS Code and exercise the extension
 npm run typecheck    # tsc --noEmit
 npm run build        # typecheck + vite build
 ```

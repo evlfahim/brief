@@ -8,23 +8,36 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
-  "activationEvents": ["onCommand:weekly-review.generate", "onCommand:weekly-review.open"],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:weekly-review.generate",
+    "onCommand:weekly-review.open"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
-      { "command": "weekly-review.generate", "title": "Weekly Review: Generate" },
-      { "command": "weekly-review.open", "title": "Weekly Review: Open" }
+      {
+        "command": "weekly-review.generate",
+        "title": "Weekly Review: Generate"
+      },
+      {
+        "command": "weekly-review.open",
+        "title": "Weekly Review: Open"
+      }
     ]
   },
   "scripts": {
-    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --external:better-sqlite3 --outfile=out/extension.js",
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --external:better-sqlite3 --outfile=out/extension.js && mkdir -p out/test && cp src/test/*.js out/test/",
     "watch": "npm run build -- --watch",
-    "package": "npm run build && vsce package"
+    "package": "npm run build && vsce package",
+    "test:vscode": "npm run build && node out/test/runTests.js"
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
     "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^3.1.0",
     "esbuild": "^0.20.0",
     "typescript": "^5.4.0"
   }

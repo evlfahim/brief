@@ -41,4 +41,4 @@ Core logic (ingestion, aggregation, review generation) lives in a framework-agno
 - [x] 14. Add an error handler to the CLI/server listen call so EADDRINUSE prints a clean message instead of a stack trace
 - [x] 15. Auto-generate/aggregate on first /api/week load (or clearly prompt to generate) instead of showing an empty review
 - [x] 16. Create the dbPath parent directory (or show a friendly error) in openDb/ingest instead of the raw better-sqlite3 message
-- [ ] 17. Add automated tests for the HTTP server endpoints and verify the VS Code extension in a real host
+- [x] 17. Add automated tests for the HTTP server endpoints and verify the VS Code extension in a real host
