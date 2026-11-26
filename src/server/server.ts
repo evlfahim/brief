@@ -8,6 +8,7 @@ import { fetchGitCommits } from '../core/adapters/git';
 import { fetchCalendarEvents } from '../core/adapters/calendar';
 import { fetchFocusLogs } from '../core/adapters/focus';
 import { generateReview } from '../core/review';
+import { computeTrend } from '../core/trend';
 import { weekWindow, currentWeekStart, addWeeks, toISODate, startOfWeek } from './week';
 import { loadConfig, type AppConfig } from './config';
 import type { Review } from '../core/types';
@@ -144,7 +145,7 @@ export function createServer(opts: ServerOptions = {}): http.Server {
         const anchorStart = new Date(anchor + 'T00:00:00');
         const db = openDb(path.resolve(process.cwd(), config.dbPath));
         try {
-          const series = [];
+          const statsSeries = [];
           for (let i = weeks - 1; i >= 0; i--) {
             const ws = toISODate(addWeeks(startOfWeek(anchorStart), -i));
             const win = weekWindow(ws);
@@ -152,8 +153,9 @@ export function createServer(opts: ServerOptions = {}): http.Server {
             const events = getEvents(db, win.since, win.until);
             const focusLogs = getFocusLogs(db, win.since, win.until);
             const draft = generateReview(commits, events, focusLogs, win.weekStart, win.weekEnd);
-            series.push({ weekStart: win.weekStart, weekEnd: win.weekEnd, stats: draft.stats });
+            statsSeries.push(draft.stats);
           }
+          const series = computeTrend(statsSeries);
           return json(res, 200, { series });
         } finally {
           db.close();

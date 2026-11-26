@@ -22,10 +22,30 @@ interface WeekData {
   savedReview: any | null;
 }
 
+interface TrendDelta {
+  commits: number | null;
+  focusMinutes: number | null;
+  meetingCount: number | null;
+  meetingMinutes: number | null;
+}
+
 interface TrendPoint {
   weekStart: string;
   weekEnd: string;
   stats: WeekStats;
+  deltas: TrendDelta;
+}
+
+function fmtDelta(v: number | null, unit: 'count' | 'minutes' = 'count'): string {
+  if (v === null) return '—';
+  if (v === 0) return '±0';
+  if (unit === 'minutes') {
+    const abs = Math.abs(v);
+    const h = Math.floor(abs / 60);
+    const m = abs % 60;
+    return `${v > 0 ? '+' : '-'}${h > 0 ? `${h}h ${m}m` : `${m}m`}`;
+  }
+  return `${v > 0 ? '+' : ''}${v}`;
 }
 
 function fmtHours(min: number): string {
@@ -250,6 +270,11 @@ export default function App() {
         <div className="trend">
           {trend.map((t) => (
             <div className="trend-col" key={t.weekStart}>
+              <div className="trend-deltas">
+                <span className={`delta ${(t.deltas.commits ?? 0) >= 0 ? 'up' : 'down'}`} title="Commits vs prior week">{fmtDelta(t.deltas.commits)}</span>
+                <span className={`delta ${(t.deltas.focusMinutes ?? 0) >= 0 ? 'up' : 'down'}`} title="Focus vs prior week">{fmtDelta(t.deltas.focusMinutes, 'minutes')}</span>
+                <span className={`delta ${(t.deltas.meetingCount ?? 0) <= 0 ? 'up' : 'down'}`} title="Meetings vs prior week">{fmtDelta(t.deltas.meetingCount)}</span>
+              </div>
               <div className="trend-bars">
                 <div className="bar commits" style={{ height: `${(t.stats.commits / maxCommits) * 100}%` }} title={`${t.stats.commits} commits`} />
                 <div className="bar focus" style={{ height: `${(t.stats.focusMinutes / maxFocus) * 100}%` }} title={`${fmtHours(t.stats.focusMinutes)} focus`} />

@@ -70,3 +70,6 @@ h3 { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; text-transform
 .dot.commits { background: var(--accent); }
 .dot.focus { background: var(--accent-2); }
 .dot.meetings { background: var(--warn); }
+.trend-deltas { display: flex; gap: 0.3rem; font-size: 0.65rem; font-weight: 600; }
+.delta.up { color: #2e7d32; }
+.delta.down { color: #c62828; }
