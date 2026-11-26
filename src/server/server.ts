@@ -3,14 +3,12 @@ import * as http from 'node:http';
 import * as path from 'node:path';
 import * as fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { openDb, upsertCommits, upsertEvents, upsertFocusLogs, getCommits, getEvents, getFocusLogs, saveReview, getReview, listReviews } from '../core/db';
-import { fetchGitCommits } from '../core/adapters/git';
-import { fetchCalendarEvents } from '../core/adapters/calendar';
-import { fetchFocusLogs } from '../core/adapters/focus';
+import { openDb, getCommits, getEvents, getFocusLogs, saveReview, getReview, listReviews } from '../core/db';
+import { ingestWeek } from './ingest';
 import { generateReview } from '../core/review';
 import { computeTrend } from '../core/trend';
 import { weekWindow, currentWeekStart, addWeeks, toISODate, startOfWeek } from './week';
-import { loadConfig, type AppConfig } from './config';
+import { loadConfig } from './config';
 import type { Review } from '../core/types';
 
 export interface ServerOptions {
@@ -32,25 +30,6 @@ function readBody(req: http.IncomingMessage): Promise<string> {
     req.on('end', () => resolve(data));
     req.on('error', reject);
   });
-}
-
-async function ingestWeek(config: AppConfig, weekStartISO: string) {
-  const win = weekWindow(weekStartISO);
-  const db = openDb(path.resolve(process.cwd(), config.dbPath));
-  try {
-    const [commitsArr, eventsArr, focusArr] = await Promise.all([
-      Promise.all(config.gitRepos.map((r) => fetchGitCommits({ repoPath: path.resolve(process.cwd(), r.path), since: win.since, until: win.until, repoName: r.name }).catch(() => []))),
-      fetchCalendarEvents({ files: config.calendarFiles.map((f) => path.resolve(process.cwd(), f)), since: win.since, until: win.until }).catch(() => []),
-      fetchFocusLogs({ files: config.focusFiles.map((f) => path.resolve(process.cwd(), f)), since: win.since, until: win.until }).catch(() => []),
-    ]);
-    const commits = commitsArr.flat();
-    upsertCommits(db, commits);
-    upsertEvents(db, eventsArr);
-    upsertFocusLogs(db, focusArr);
-    return { win, commits, events: eventsArr, focusLogs: focusArr };
-  } finally {
-    db.close();
-  }
 }
 
 export function createServer(opts: ServerOptions = {}): http.Server {

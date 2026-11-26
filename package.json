@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "server": "tsx src/server/server.ts",
     "dev:server": "tsx watch src/server/server.ts",
-    "start": "npm run build && tsx src/server/server.ts"
+    "start": "npm run build && tsx src/server/server.ts",
+    "cli": "tsx src/cli.ts",
+    "generate": "tsx src/cli.ts generate"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
@@ -29,5 +31,8 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "bin": {
+    "weekly-review": "bin/weekly-review.js"
   }
 }
