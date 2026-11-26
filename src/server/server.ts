@@ -179,6 +179,16 @@ export function startServer(opts: ServerOptions = {}): http.Server {
   const port = opts.port ?? Number(process.env.PORT ?? 4317);
   const host = opts.host ?? '127.0.0.1';
   const server = createServer(opts);
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`Error: port ${port} is already in use on ${host}. Try --port <other> or stop the other process.`);
+    } else if (err.code === 'EACCES') {
+      console.error(`Error: permission denied binding to ${host}:${port}. Try a port above 1024.`);
+    } else {
+      console.error(`Error: could not start server: ${err.message}`);
+    }
+    process.exit(1);
+  });
   server.listen(port, host, () => {
     console.log(`Weekly Review server running at http://${host}:${port}`);
   });

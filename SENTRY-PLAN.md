@@ -38,7 +38,7 @@ Core logic (ingestion, aggregation, review generation) lives in a framework-agno
 - [x] 11. Write tests for adapters and aggregation with fixture data; run them
 - [x] 12. Add VS Code extension skeleton (package.json, commands, webview) that calls the core package
 - [x] 13. Write README: how to run locally, how to configure sources, and how to turn it into a plugin
-- [ ] 14. Add an error handler to the CLI/server listen call so EADDRINUSE prints a clean message instead of a stack trace
+- [x] 14. Add an error handler to the CLI/server listen call so EADDRINUSE prints a clean message instead of a stack trace
 - [ ] 15. Auto-generate/aggregate on first /api/week load (or clearly prompt to generate) instead of showing an empty review
 - [ ] 16. Create the dbPath parent directory (or show a friendly error) in openDb/ingest instead of the raw better-sqlite3 message
 - [ ] 17. Add automated tests for the HTTP server endpoints and verify the VS Code extension in a real host

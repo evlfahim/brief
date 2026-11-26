@@ -76,9 +76,11 @@ function cmdOpen(args: Args): void {
   const host = (args.flags.host as string) ?? '127.0.0.1';
   const configPath = args.flags.config as string | undefined;
   const noBrowser = args.flags['no-browser'] === true;
-  startServer({ configPath, port, host });
+  const server = startServer({ configPath, port, host });
   const url = `http://${host}:${port}`;
-  if (!noBrowser) openBrowser(url);
+  if (!noBrowser) {
+    server.on('listening', () => openBrowser(url));
+  }
 }
 
 async function main(): Promise<void> {
