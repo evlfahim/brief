@@ -1,0 +1,4 @@
+[
+  { "start": "2026-11-16T08:00:00Z", "end": "2026-11-16T10:00:00Z", "task": "Deep work" },
+  { "start": "2026-11-17T14:00:00Z", "end": "2026-11-17T15:30:00Z", "task": "Review", "durationMinutes": 90 }
+]

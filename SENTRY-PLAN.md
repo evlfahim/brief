@@ -35,6 +35,6 @@ Core logic (ingestion, aggregation, review generation) lives in a framework-agno
 - [x] 8. Build the local web UI: dashboard with week selector, generated review editor, markdown export, and trend view
 - [x] 9. Add week-over-week trend view comparing commits, focus hours and meeting load
 - [x] 10. Add CLI entry point (`weekly-review generate`, `weekly-review open`) wrapping the core
-- [ ] 11. Write tests for adapters and aggregation with fixture data; run them
+- [x] 11. Write tests for adapters and aggregation with fixture data; run them
 - [ ] 12. Add VS Code extension skeleton (package.json, commands, webview) that calls the core package
 - [ ] 13. Write README: how to run locally, how to configure sources, and how to turn it into a plugin
