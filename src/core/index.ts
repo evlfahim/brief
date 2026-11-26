@@ -4,3 +4,4 @@ export * from './adapters/git';
 export * from './adapters/calendar';
 export * from './adapters/focus';
 export * from './aggregate';
+export * from './review';

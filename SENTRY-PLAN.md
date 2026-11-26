@@ -31,7 +31,7 @@ Core logic (ingestion, aggregation, review generation) lives in a framework-agno
 - [x] 4. Implement the calendar adapter: parse local .ics files for events in the review window
 - [x] 5. Implement the focus-log adapter: read local focus log files (JSON/markdown) into timed entries
 - [x] 6. Build the aggregation engine: merge sources, compute weekly stats (commits, focus hours, meeting load, top repos)
-- [ ] 7. Build the review generator: produce a markdown draft with auto-filled sections (wins, blockers, focus, calendar, next-week top 3)
+- [x] 7. Build the review generator: produce a markdown draft with auto-filled sections (wins, blockers, focus, calendar, next-week top 3)
 - [ ] 8. Build the local web UI: dashboard with week selector, generated review editor, markdown export, and trend view
 - [ ] 9. Add week-over-week trend view comparing commits, focus hours and meeting load
 - [ ] 10. Add CLI entry point (`weekly-review generate`, `weekly-review open`) wrapping the core
