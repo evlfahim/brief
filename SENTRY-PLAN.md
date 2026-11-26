@@ -37,4 +37,4 @@ Core logic (ingestion, aggregation, review generation) lives in a framework-agno
 - [x] 10. Add CLI entry point (`weekly-review generate`, `weekly-review open`) wrapping the core
 - [x] 11. Write tests for adapters and aggregation with fixture data; run them
 - [x] 12. Add VS Code extension skeleton (package.json, commands, webview) that calls the core package
-- [ ] 13. Write README: how to run locally, how to configure sources, and how to turn it into a plugin
+- [x] 13. Write README: how to run locally, how to configure sources, and how to turn it into a plugin
