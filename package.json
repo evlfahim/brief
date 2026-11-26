@@ -9,7 +9,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "server": "tsx src/server/server.ts",
+    "dev:server": "tsx watch src/server/server.ts",
+    "start": "npm run build && tsx src/server/server.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
@@ -22,6 +25,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
