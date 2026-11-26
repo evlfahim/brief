@@ -1,0 +1,1 @@
+- 2026-11-26 16:09 Step 1 done: Scaffolded weekly-review project: npm init with TypeScript, Vite, React, better-sqlite3, simple-git, vitest; tsconfig, vite.config, index.html, src/main.tsx + App.tsx placeholder, sample vitest test. Verified: npm test passes (1 test), tsc --noEmit clean, vite build succeeds.
