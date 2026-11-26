@@ -25,7 +25,7 @@ TypeScript/Node with a small local web UI (Vite + React or plain HTML/JS), SQLit
 Core logic (ingestion, aggregation, review generation) lives in a framework-agnostic TypeScript package with a CLI; the web UI and a VS Code extension both consume it. To turn it into a plugin: package the core as an npm library, expose a CLI entry point, and add a thin VS Code extension (commands: 'Weekly Review: Generate', 'Weekly Review: Open') that calls the core and renders the result in a webview.
 
 ## Steps
-- [ ] 1. Scaffold the project: npm init, install TypeScript, Vite, React, better-sqlite3, simple-git; add vitest and a sample test
+- [x] 1. Scaffold the project: npm init, install TypeScript, Vite, React, better-sqlite3, simple-git; add vitest and a sample test
 - [ ] 2. Define the core data model (Review, Commit, CalendarEvent, FocusLog) and a SQLite schema with migrations
 - [ ] 3. Implement the git adapter: parse `git log --since` for the last 7 days into structured commit entries
 - [ ] 4. Implement the calendar adapter: parse local .ics files for events in the review window
