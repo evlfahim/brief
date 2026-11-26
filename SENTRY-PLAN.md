@@ -28,7 +28,7 @@ Core logic (ingestion, aggregation, review generation) lives in a framework-agno
 - [x] 1. Scaffold the project: npm init, install TypeScript, Vite, React, better-sqlite3, simple-git; add vitest and a sample test
 - [x] 2. Define the core data model (Review, Commit, CalendarEvent, FocusLog) and a SQLite schema with migrations
 - [x] 3. Implement the git adapter: parse `git log --since` for the last 7 days into structured commit entries
-- [ ] 4. Implement the calendar adapter: parse local .ics files for events in the review window
+- [x] 4. Implement the calendar adapter: parse local .ics files for events in the review window
 - [ ] 5. Implement the focus-log adapter: read local focus log files (JSON/markdown) into timed entries
 - [ ] 6. Build the aggregation engine: merge sources, compute weekly stats (commits, focus hours, meeting load, top repos)
 - [ ] 7. Build the review generator: produce a markdown draft with auto-filled sections (wins, blockers, focus, calendar, next-week top 3)
