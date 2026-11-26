@@ -1,0 +1,31 @@
+{
+  "name": "weekly-review",
+  "displayName": "Weekly Review",
+  "description": "Local-first weekly review: auto-pulls git commits, calendar events and focus logs into one structured review.",
+  "version": "0.1.0",
+  "publisher": "weekly-review",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:weekly-review.generate", "onCommand:weekly-review.open"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "weekly-review.generate", "title": "Weekly Review: Generate" },
+      { "command": "weekly-review.open", "title": "Weekly Review: Open" }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --external:better-sqlite3 --outfile=out/extension.js",
+    "watch": "npm run build -- --watch",
+    "package": "npm run build && vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  }
+}
